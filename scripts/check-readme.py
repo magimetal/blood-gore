@@ -21,7 +21,7 @@ def block(readme, heading):
 
 
 def check_lock(locked, url, pin):
-    # Blood 0.0.27 omits the root path and empty grants from this record.
+    # Blood 0.0.29 omits the root path and empty grants from this record.
     expected = r'''Lock \{
   deps: \[
     LockedDep \{
@@ -69,7 +69,7 @@ def main():
         expected = f'''Package {{
     name: "demo"
     entry: "demo.main"
-    toolchain: "0.0.27"
+    toolchain: "0.0.29"
     caps: []
     deps: [Dep {{ name: "gore", source: .Git {{
         url: "{URL}"
@@ -84,7 +84,7 @@ def main():
             bare = folder / "source.git"
             url = bare.as_uri()
             if "%" in url:
-                raise SystemExit("Blood 0.0.27 needs a local Git URL without percent escapes")
+                raise SystemExit("Blood 0.0.29 needs a local Git URL without percent escapes")
             git("clone", "--quiet", "--bare", "--no-local", str(ROOT), str(bare))
             manifest = manifest.replace(URL, url)
             env["BLOOD_PKG_ALLOW_LOCAL"] = "1"
@@ -106,17 +106,17 @@ def main():
         check_lock(locked, url, pin)
         print(locked, end="", flush=True)
 
-        # A source-free app dependency must not resolve from this project.
-        extra = 'deps: [Dep { name: "magi.app" }, '
+        # A source-free unknown dependency must not resolve from this project.
+        extra = 'deps: [Dep { name: "gore_readme_missing_dependency" }, '
         package.write_text(manifest.replace("deps: [", extra, 1), encoding="utf-8")
         try:
             blood("pkg", "lock", stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         except subprocess.CalledProcessError as error:
-            print(f"App-dependency negative control (exit {error.returncode}): {error.output}", flush=True)
-            if "magi.app" not in error.output:
+            print(f"Unknown-dependency negative control (exit {error.returncode}): {error.output}", flush=True)
+            if "gore_readme_missing_dependency" not in error.output:
                 raise
         else:
-            raise SystemExit("Unexpectedly resolved magi.app in the independent project")
+            raise SystemExit("Unexpectedly resolved gore_readme_missing_dependency in the independent project")
         package.write_text(manifest, encoding="utf-8")
         blood("pkg", "lock")
         if lock.read_text(encoding="utf-8") != locked:
