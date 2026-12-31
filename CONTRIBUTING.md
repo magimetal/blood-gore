@@ -1,6 +1,6 @@
 # Contributing
 
-Use Blood 0.0.27. Start a branch from an up-to-date `origin/main` and run the checks from the repository root. Comparing `main` with itself checks no changes.
+Use Blood 0.0.29. Start a branch from an up-to-date `origin/main` and run the checks from the repository root. Comparing `main` with itself checks no changes.
 
 ```sh
 blood pkg fetch

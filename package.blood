@@ -4,6 +4,6 @@
 Package {
     name: "gore"
     version: "0.1.0"
-    toolchain: "0.0.27"
+    toolchain: "0.0.29"
     caps: []
 }
