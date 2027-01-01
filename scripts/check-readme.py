@@ -21,7 +21,7 @@ def block(readme, heading):
 
 
 def check_lock(locked, url, pin):
-    # Blood 0.0.29 omits the root path and empty grants from this record.
+    # Blood 0.0.30 omits the root path and empty grants from this record.
     expected = r'''Lock \{
   deps: \[
     LockedDep \{
@@ -69,7 +69,7 @@ def main():
         expected = f'''Package {{
     name: "demo"
     entry: "demo.main"
-    toolchain: "0.0.29"
+    toolchain: "0.0.30"
     caps: []
     deps: [Dep {{ name: "gore", source: .Git {{
         url: "{URL}"
@@ -84,7 +84,7 @@ def main():
             bare = folder / "source.git"
             url = bare.as_uri()
             if "%" in url:
-                raise SystemExit("Blood 0.0.29 needs a local Git URL without percent escapes")
+                raise SystemExit("Blood 0.0.30 needs a local Git URL without percent escapes")
             git("clone", "--quiet", "--bare", "--no-local", str(ROOT), str(bare))
             manifest = manifest.replace(URL, url)
             env["BLOOD_PKG_ALLOW_LOCAL"] = "1"
