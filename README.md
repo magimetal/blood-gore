@@ -1,6 +1,6 @@
 # gore
 
-`gore` 0.1.0 renders seeded blood animations for a window, terminal or other renderer. `Wall` simulates blood running down a surface and paints it over a transparent background. `Pool` simulates hanging drips, and `Canvas` paints them onto an opaque strip. The caller supplies the time step and displays the pixels.
+`gore` 0.1.1 renders seeded blood animations for a window, terminal or other renderer. `Wall` simulates blood running down a surface and paints it over a transparent background. `Pool` simulates hanging drips, and `Canvas` paints them onto an opaque strip. The caller supplies the time step and displays the pixels.
 
 ## Install
 
