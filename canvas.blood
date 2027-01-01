@@ -2,7 +2,7 @@ namespace gore
 
 /// Width in points of the soft joint between two bodies of blood. It acts as surface tension.
 pub const JOINT: f32 = 1.7
-/// Drips that stand closer than this many points are left out.
+/// Target average spacing between rendered drips, in points.
 pub const CROWD: f32 = 24.0
 
 /// A picture of the blood. Keep it between frames, because it keeps its memory.
