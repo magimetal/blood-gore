@@ -1,6 +1,8 @@
 # Contributing
 
-Use Blood 0.0.29. Start a branch from an up-to-date `origin/main` and run the checks from the repository root. Comparing `main` with itself checks no changes.
+Use Blood 0.0.30. Start a branch from an up-to-date `origin/main` and run the checks from the repository root. Comparing `main` with itself checks no changes.
+
+On macOS arm64, use Apple Clang 17+ or upstream Clang 18+. On Linux arm64, use Clang 18+ and set `BLOOD_CC` if it is not the default compiler. On Debian 12 arm64, use `clang-19` and `lld-19`. Targets other than non-Windows arm64 retain the Clang 16+ floor.
 
 ```sh
 blood pkg fetch

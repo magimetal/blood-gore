@@ -4,13 +4,13 @@
 
 ## Install
 
-Use [Blood 0.0.29](https://github.com/anomalyco/blood/releases/tag/v0.0.29). Save this as `package.blood` in an empty directory outside a workspace. Replace `FULL_COMMIT_SHA` with the full commit ID of the revision you want to use from GitHub. Run `blood pkg lock`. The package is at the repository root. For an existing project, copy the dependency into its manifest instead. Neither the library nor the demo needs any capability grants, FFI or other dependencies.
+Use [Blood 0.0.30](https://github.com/anomalyco/blood/releases/tag/v0.0.30). Save this as `package.blood` in an empty directory outside a workspace. Replace `FULL_COMMIT_SHA` with the full commit ID of the revision you want to use from GitHub. Run `blood pkg lock`. The package is at the repository root. For an existing project, copy the dependency into its manifest instead. Neither the library nor the demo needs any capability grants, FFI or other dependencies.
 
 ```blood
 Package {
     name: "demo"
     entry: "demo.main"
-    toolchain: "0.0.29"
+    toolchain: "0.0.30"
     caps: []
     deps: [Dep { name: "gore", source: .Git {
         url: "https://github.com/magimetal/blood-gore.git"
