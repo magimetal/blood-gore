@@ -45,8 +45,9 @@ def main():
     mode.add_argument("--public", action="store_true", help="fetch HEAD from the public GitHub URL")
     args = parser.parse_args()
 
-    # Do not inherit URL remaps, credentials or Blood overrides from the caller.
-    env = {k: os.environ[k] for k in ("PATH", "TMPDIR", "SDKROOT", "SYSTEMROOT") if k in os.environ}
+    # Keep the selected compiler, but exclude Git URL remaps, credentials and other Blood overrides.
+    allowed = ("PATH", "TMPDIR", "SDKROOT", "SYSTEMROOT", "BLOOD_CC")
+    env = {k: os.environ[k] for k in allowed if k in os.environ}
     env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_TERMINAL_PROMPT="0",
                GIT_ALLOW_PROTOCOL="file" if args.local else "https", BLOOD_TOOLCHAIN_AUTO="0")
 
