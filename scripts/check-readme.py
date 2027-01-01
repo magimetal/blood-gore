@@ -27,7 +27,7 @@ def check_lock(locked, url, pin):
     LockedDep \{
       name: "gore"
       url: "''' + re.escape(url) + r'''"
-      version: "0\.1\.0"
+      version: "0\.1\.1"
       commit: "''' + pin + r'''"
       hash: "blake3:[0-9a-f]{64}"
     \}
@@ -35,7 +35,7 @@ def check_lock(locked, url, pin):
 \}
 '''
     if not re.fullmatch(expected, locked):
-        raise SystemExit(f"Expected only the pinned root gore 0.1.0 with no grants:\n{locked}")
+        raise SystemExit(f"Expected only the pinned root gore 0.1.1 with no grants:\n{locked}")
 
 
 def main():
